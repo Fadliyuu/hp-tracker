@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Tracker Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>🖥️ HP Tracker Dashboard</h1>
+            <p>Pantau dan lacak HP Anda dari sini</p>
+            <div class="connection-status">
+                <span id="connectionStatus" class="status offline">Disconnected</span>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Device Selection -->
+            <div class="device-selection">
+                <h2>Pilih Perangkat</h2>
+                <div class="device-list">
+                    <div class="device-card" data-device-id="device-001">
+                        <div class="device-info">
+                            <h3>HP Samsung Galaxy</h3>
+                            <p>Device ID: device-001</p>
+                            <span class="device-status online">Online</span>
+                        </div>
+                        <button class="select-device-btn">Pilih</button>
+                    </div>
+                    <div class="device-card" data-device-id="device-002">
+                        <div class="device-info">
+                            <h3>HP iPhone</h3>
+                            <p>Device ID: device-002</p>
+                            <span class="device-status offline">Offline</span>
+                        </div>
+                        <button class="select-device-btn">Pilih</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <h2>📍 Peta Lokasi</h2>
+                <div id="map" class="map-container"></div>
+                <div class="location-info">
+                    <div class="location-details">
+                        <h3>Detail Lokasi</h3>
+                        <p><strong>Latitude:</strong> <span id="currentLat">-</span></p>
+                        <p><strong>Longitude:</strong> <span id="currentLng">-</span></p>
+                        <p><strong>Akurasi:</strong> <span id="currentAccuracy">-</span> meter</p>
+                        <p><strong>Terakhir Update:</strong> <span id="lastUpdate">-</span></p>
+                        <p><strong>Alamat:</strong> <span id="address">Mencari alamat...</span></p>
+                    </div>
+                    <div class="location-actions">
+                        <button id="refreshLocation" class="action-btn">🔄 Refresh Lokasi</button>
+                        <button id="centerMap" class="action-btn">🎯 Pusatkan Peta</button>
+                        <button id="getDirections" class="action-btn">🧭 Petunjuk Arah</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <h2>📷 Kamera HP</h2>
+                <div class="camera-controls">
+                    <button id="startCamera" class="action-btn">📷 Aktifkan Kamera</button>
+                    <button id="stopCamera" class="action-btn stop" disabled>⏹️ Matikan Kamera</button>
+                    <button id="capturePhoto" class="action-btn" disabled>📸 Ambil Foto</button>
+                </div>
+                <div class="camera-feed">
+                    <video id="cameraStream" autoplay muted style="display: none;"></video>
+                    <div id="cameraPlaceholder" class="camera-placeholder">
+                        <p>Kamera tidak aktif</p>
+                    </div>
+                </div>
+                <div class="photo-gallery">
+                    <h3>Foto Terbaru</h3>
+                    <div id="photoGallery" class="gallery-grid">
+                        <!-- Photos will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen Section -->
+            <div class="screen-section">
+                <h2>🖥️ Layar HP</h2>
+                <div class="screen-controls">
+                    <button id="startScreen" class="action-btn">🖥️ Bagikan Layar</button>
+                    <button id="stopScreen" class="action-btn stop" disabled>⏹️ Hentikan Layar</button>
+                    <button id="takeScreenshot" class="action-btn" disabled>📸 Screenshot</button>
+                </div>
+                <div class="screen-feed">
+                    <video id="screenStream" autoplay muted style="display: none;"></video>
+                    <div id="screenPlaceholder" class="screen-placeholder">
+                        <p>Layar tidak dibagikan</p>
+                    </div>
+                </div>
+                <div class="screenshot-gallery">
+                    <h3>Screenshot Terbaru</h3>
+                    <div id="screenshotGallery" class="gallery-grid">
+                        <!-- Screenshots will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Device Control -->
+            <div class="device-control">
+                <h2>🎮 Kontrol Perangkat</h2>
+                <div class="control-buttons">
+                    <button id="ringDevice" class="control-btn">🔔 Dering HP</button>
+                    <button id="lockDevice" class="control-btn">🔒 Kunci HP</button>
+                    <button id="wipeData" class="control-btn danger">🗑️ Hapus Data</button>
+                    <button id="sendMessage" class="control-btn">💬 Kirim Pesan</button>
+                </div>
+                <div class="emergency-actions">
+                    <h3>🚨 Tindakan Darurat</h3>
+                    <button id="emergencyMode" class="emergency-btn">🚨 Mode Darurat</button>
+                    <p class="warning-text">Mode darurat akan mengaktifkan semua fitur pelacakan</p>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="activity-log">
+                <h2>📋 Log Aktivitas</h2>
+                <div class="log-filters">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="location">Lokasi</button>
+                    <button class="filter-btn" data-filter="camera">Kamera</button>
+                    <button class="filter-btn" data-filter="screen">Layar</button>
+                    <button class="filter-btn" data-filter="control">Kontrol</button>
+                </div>
+                <div id="activityLog" class="log-content">
+                    <div class="log-entry">
+                        <span class="log-time">[12:34:56]</span>
+                        <span class="log-type location">[LOKASI]</span>
+                        <span class="log-message">Dashboard terhubung ke perangkat</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for device selection -->
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Pilih Perangkat</h2>
+            <div id="modalDeviceList"></div>
+        </div>
+    </div>
+
+    <!-- Modal for emergency actions -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content emergency">
+            <h2>🚨 Mode Darurat</h2>
+            <p>Mode darurat akan mengaktifkan semua fitur pelacakan dan kontrol perangkat.</p>
+            <div class="emergency-options">
+                <button id="confirmEmergency" class="emergency-btn">Konfirmasi Mode Darurat</button>
+                <button id="cancelEmergency" class="cancel-btn">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

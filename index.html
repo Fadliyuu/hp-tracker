@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Tracker - Aplikasi Mobile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 HP Tracker Mobile</h1>
+            <p>Aplikasi untuk melacak HP Anda dari jarak jauh</p>
+        </header>
+
+        <main>
+            <!-- Panel Kontrol -->
+            <div class="control-panel">
+                <h2>Kontrol Pelacakan</h2>
+                
+                <div class="device-info">
+                    <h3>Informasi Perangkat</h3>
+                    <div class="device-item">
+                        <label>Device ID:</label>
+                        <span id="deviceId">Generating...</span>
+                    </div>
+                    <div class="device-item">
+                        <label>Status:</label>
+                        <span id="deviceStatus" class="status">Offline</span>
+                    </div>
+                </div>
+
+                <div class="permission-section">
+                    <h3>Izin Akses</h3>
+                    <div class="permission-item">
+                        <button id="locationBtn" class="permission-btn">📍 Aktifkan Lokasi</button>
+                        <span id="locationStatus" class="status">Belum diizinkan</span>
+                    </div>
+                    <div class="permission-item">
+                        <button id="cameraBtn" class="permission-btn">📷 Aktifkan Kamera</button>
+                        <span id="cameraStatus" class="status">Belum diizinkan</span>
+                    </div>
+                    <div class="permission-item">
+                        <button id="screenBtn" class="permission-btn">🖥️ Aktifkan Layar</button>
+                        <span id="screenStatus" class="status">Belum diizinkan</span>
+                    </div>
+                </div>
+
+                <div class="tracking-controls">
+                    <h3>Kontrol Pelacakan</h3>
+                    <button id="startTracking" class="action-btn start">Aktifkan Pelacakan</button>
+                    <button id="stopTracking" class="action-btn stop" disabled>Nonaktifkan Pelacakan</button>
+                    <p class="info-text">Aktifkan untuk mengirim data ke dashboard</p>
+                </div>
+            </div>
+
+            <!-- Panel Informasi -->
+            <div class="info-panel">
+                <h2>Informasi Perangkat</h2>
+                
+                <div class="info-section">
+                    <h3>📍 Lokasi</h3>
+                    <div id="locationInfo" class="info-content">
+                        <p>Latitude: <span id="latitude">-</span></p>
+                        <p>Longitude: <span id="longitude">-</span></p>
+                        <p>Akurasi: <span id="accuracy">-</span> meter</p>
+                        <p>Terakhir diperbarui: <span id="lastLocationUpdate">-</span></p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>📷 Kamera</h3>
+                    <div id="cameraInfo" class="info-content">
+                        <video id="cameraFeed" autoplay muted style="display: none;"></video>
+                        <p id="cameraStatusText">Kamera tidak aktif</p>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🖥️ Layar</h3>
+                    <div id="screenInfo" class="info-content">
+                        <video id="screenFeed" autoplay muted style="display: none;"></video>
+                        <p id="screenStatusText">Layar tidak dibagikan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Log -->
+            <div class="log-panel">
+                <h2>📋 Log Aktivitas</h2>
+                <div id="logContainer" class="log-content">
+                    <p class="log-entry">Aplikasi dimulai. Siap untuk pelacakan.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

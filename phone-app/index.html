@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Tracker - Aplikasi HP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 HP Tracker</h1>
+            <p>Aplikasi pelacakan HP Anda</p>
+        </header>
+
+        <main>
+            <!-- Status Aplikasi -->
+            <div class="status-panel">
+                <h2>Status Aplikasi</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span id="appStatus" class="status-value">Menyiapkan...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Device ID:</span>
+                        <span id="deviceId" class="status-value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Server:</span>
+                        <span id="serverStatus" class="status-value">Disconnected</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Lokasi Terakhir:</span>
+                        <span id="lastLocation" class="status-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kontrol Pelacakan -->
+            <div class="control-panel">
+                <h2>Kontrol Pelacakan</h2>
+                
+                <div class="permission-section">
+                    <h3>Izin yang Diperlukan</h3>
+                    <div class="permission-item">
+                        <button id="locationBtn" class="permission-btn">📍 Aktifkan Lokasi</button>
+                        <span id="locationStatus" class="status">Belum diizinkan</span>
+                    </div>
+                    <div class="permission-item">
+                        <button id="cameraBtn" class="permission-btn">📷 Aktifkan Kamera</button>
+                        <span id="cameraStatus" class="status">Belum diizinkan</span>
+                    </div>
+                    <div class="permission-item">
+                        <button id="notificationsBtn" class="permission-btn">🔔 Aktifkan Notifikasi</button>
+                        <span id="notificationsStatus" class="status">Belum diizinkan</span>
+                    </div>
+                </div>
+
+                <div class="tracking-controls">
+                    <h3>Kontrol Pelacakan</h3>
+                    <button id="startTracking" class="action-btn start">Mulai Pelacakan</button>
+                    <button id="stopTracking" class="action-btn stop" disabled>Hentikan Pelacakan</button>
+                    <button id="emergencyMode" class="action-btn emergency">Mode Darurat</button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Pengaturan</h3>
+                    <div class="setting-item">
+                        <label for="serverUrl">Server URL:</label>
+                        <input type="text" id="serverUrl" value="" placeholder="https://your-app.vercel.app">
+                    </div>
+                    <div class="setting-item">
+                        <label for="trackingInterval">Interval Pelacakan (detik):</label>
+                        <select id="trackingInterval">
+                            <option value="5">5 detik</option>
+                            <option value="10" selected>10 detik</option>
+                            <option value="30">30 detik</option>
+                            <option value="60">1 menit</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="deviceName">Nama Perangkat:</label>
+                        <input type="text" id="deviceName" placeholder="HP Saya">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informasi Lokasi -->
+            <div class="location-panel">
+                <h2>Informasi Lokasi</h2>
+                <div class="location-info">
+                    <div class="location-item">
+                        <span class="label">Latitude:</span>
+                        <span id="latitude">-</span>
+                    </div>
+                    <div class="location-item">
+                        <span class="label">Longitude:</span>
+                        <span id="longitude">-</span>
+                    </div>
+                    <div class="location-item">
+                        <span class="label">Akurasi:</span>
+                        <span id="accuracy">-</span> meter
+                    </div>
+                    <div class="location-item">
+                        <span class="label">Terakhir Update:</span>
+                        <span id="lastUpdate">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Aktivitas -->
+            <div class="log-panel">
+                <h2>Log Aktivitas</h2>
+                <div id="logContainer" class="log-content">
+                    <p class="log-entry">Aplikasi dimulai. Siap untuk pelacakan.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

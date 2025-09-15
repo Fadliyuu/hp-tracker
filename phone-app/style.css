@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    padding: 10px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+main {
+    padding: 20px;
+}
+
+.status-panel, .control-panel, .location-panel, .log-panel {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border-left: 4px solid #667eea;
+}
+
+h2 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+h3 {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.status-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.status-value {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.permission-section, .tracking-controls, .settings-section {
+    margin-bottom: 20px;
+}
+
+.permission-item, .setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.permission-btn, .action-btn {
+    background: #4299e1;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.permission-btn:hover:not(:disabled) {
+    background: #3182ce;
+    transform: translateY(-1px);
+}
+
+.permission-btn:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.action-btn {
+    margin: 5px;
+    min-width: 100px;
+}
+
+.action-btn.start {
+    background: #48bb78;
+}
+
+.action-btn.start:hover:not(:disabled) {
+    background: #38a169;
+}
+
+.action-btn.stop {
+    background: #f56565;
+}
+
+.action-btn.stop:hover:not(:disabled) {
+    background: #e53e3e;
+}
+
+.action-btn.emergency {
+    background: #ed8936;
+    animation: pulse 2s infinite;
+}
+
+.action-btn.emergency:hover:not(:disabled) {
+    background: #dd6b20;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status.granted {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.status.denied {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.status.pending {
+    background: #fef5e7;
+    color: #744210;
+}
+
+.setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.setting-item label {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.setting-item input, .setting-item select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.location-info {
+    display: grid;
+    gap: 8px;
+}
+
+.location-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.location-item:last-child {
+    border-bottom: none;
+}
+
+.location-item .label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.location-item span:last-child {
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.log-panel {
+    background: #1a202c;
+    color: #e2e8f0;
+}
+
+.log-content {
+    background: #2d3748;
+    border-radius: 10px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.log-entry {
+    margin-bottom: 5px;
+    padding: 3px 0;
+    border-bottom: 1px solid #4a5568;
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.success {
+    color: #68d391;
+}
+
+.log-entry.error {
+    color: #fc8181;
+}
+
+.log-entry.warning {
+    color: #f6e05e;
+}
+
+.log-entry.info {
+    color: #63b3ed;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        margin: 5px;
+        border-radius: 15px;
+    }
+    
+    main {
+        padding: 15px;
+    }
+    
+    .permission-item, .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .permission-btn, .action-btn {
+        width: 100%;
+        margin: 2px 0;
+    }
+}
+
+/* Status indicators */
+.status-value.connected {
+    color: #48bb78;
+}
+
+.status-value.disconnected {
+    color: #f56565;
+}
+
+.status-value.tracking {
+    color: #4299e1;
+}
+
+.status-value.emergency {
+    color: #ed8936;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+

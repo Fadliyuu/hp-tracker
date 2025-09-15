@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP Tracker - Website Pelacakan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📱 HP Tracker</h1>
+                <p>Website Pelacakan HP Anda</p>
+                <div class="auth-section">
+                    <div id="loginForm" class="auth-form">
+                        <h3>Masuk ke Akun</h3>
+                        <input type="text" id="username" placeholder="Username" required>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <button id="loginBtn">Masuk</button>
+                        <p class="auth-info">Default: admin / admin123</p>
+                    </div>
+                    <div id="userInfo" class="user-info" style="display: none;">
+                        <span id="welcomeText">Selamat datang, Admin</span>
+                        <button id="logoutBtn">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Device List Panel -->
+            <div class="panel device-panel">
+                <h2>📱 Daftar HP Terdaftar</h2>
+                <div class="device-controls">
+                    <button id="refreshDevicesBtn" class="btn primary">🔄 Refresh</button>
+                    <button id="emergencyAlertBtn" class="btn danger">🚨 Alert Darurat</button>
+                </div>
+                <div id="deviceList" class="device-list">
+                    <div class="loading">Memuat daftar HP...</div>
+                </div>
+            </div>
+
+            <!-- Map Panel -->
+            <div class="panel map-panel">
+                <h2>🗺️ Peta Lokasi</h2>
+                <div class="map-controls">
+                    <button id="centerMapBtn" class="btn secondary">📍 Pusatkan Peta</button>
+                    <button id="toggleTrailBtn" class="btn secondary">🛤️ Toggle Jejak</button>
+                </div>
+                <div id="map" class="map-container"></div>
+            </div>
+
+            <!-- Device Details Panel -->
+            <div class="panel details-panel">
+                <h2>📊 Detail HP</h2>
+                <div id="deviceDetails" class="device-details">
+                    <div class="no-selection">Pilih HP untuk melihat detail</div>
+                </div>
+            </div>
+
+            <!-- Location History Panel -->
+            <div class="panel history-panel">
+                <h2>📈 Riwayat Lokasi</h2>
+                <div class="history-controls">
+                    <select id="timeRangeSelect">
+                        <option value="1">1 Jam Terakhir</option>
+                        <option value="6">6 Jam Terakhir</option>
+                        <option value="24" selected>24 Jam Terakhir</option>
+                        <option value="168">1 Minggu Terakhir</option>
+                    </select>
+                    <button id="refreshHistoryBtn" class="btn secondary">🔄 Refresh</button>
+                </div>
+                <div id="locationHistory" class="location-history">
+                    <div class="no-data">Tidak ada data lokasi</div>
+                </div>
+            </div>
+
+            <!-- Emergency Panel -->
+            <div class="panel emergency-panel" id="emergencyPanel" style="display: none;">
+                <h2>🚨 Mode Darurat</h2>
+                <div class="emergency-content">
+                    <div class="emergency-alert">
+                        <h3>⚠️ Peringatan Darurat!</h3>
+                        <p>HP dalam mode darurat. Pelacakan intensif diaktifkan.</p>
+                        <button id="dismissEmergencyBtn" class="btn danger">Tutup Peringatan</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">Status Server:</span>
+                <span id="serverStatus" class="status-value">Disconnected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">HP Online:</span>
+                <span id="onlineDevices" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Terakhir Update:</span>
+                <span id="lastUpdate" class="status-value">-</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
